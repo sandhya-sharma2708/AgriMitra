@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b5e20" />
+  <title>Sign in | AGRI MITRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    body.login-page{min-height:100vh;background:#f5f8f2;display:grid;place-items:center;padding:28px;overflow-x:hidden}
+    .login-shell{width:min(100%,1000px);min-height:600px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #e7ede3;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(30,65,39,.10)}
+    .login-visual{position:relative;overflow:hidden;padding:42px;background:linear-gradient(150deg,#eaf5e5 0%,#d9ebce 55%,#c1dcb1 100%);display:flex;flex-direction:column;justify-content:space-between;min-height:600px}
+    .login-brand{display:flex;align-items:center;gap:11px;color:#193a27;text-decoration:none;position:relative;z-index:2}
+    .login-brand .brand-mark{width:43px;height:43px;font-size:23px;background:#fff9}
+    .login-brand strong{font:800 16px Manrope,sans-serif;letter-spacing:.5px;display:block}.login-brand small{display:block;font-size:9px;letter-spacing:2px;color:#71866f;margin-top:4px;font-weight:700}
+    .login-message{position:relative;z-index:2;max-width:360px;margin-top:20px}.login-eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;color:#4e7950}.login-message h1{font:800 clamp(30px,4vw,43px)/1.12 Manrope,sans-serif;letter-spacing:-1.5px;color:#20452a;margin:17px 0 15px}.login-message p{font-size:13px;line-height:1.8;color:#637d61;max-width:330px}
+    .farm-art{position:absolute;left:0;right:0;bottom:0;height:240px;overflow:hidden}.farm-sun{position:absolute;right:19%;top:12px;width:68px;height:68px;border-radius:50%;background:#f6ce70}.farm-hill{position:absolute;bottom:-100px;border-radius:50% 50% 0 0}.farm-hill.one{height:220px;width:125%;left:-15%;background:#b5d39f;transform:rotate(-9deg)}.farm-hill.two{height:170px;width:130%;right:-24%;bottom:-95px;background:#7eae70;transform:rotate(8deg)}.farm-field{position:absolute;bottom:-65px;left:13%;width:85%;height:180px;border-top:2px solid #dceac7;border-radius:50%;transform:rotate(-13deg)}.farm-field:before,.farm-field:after{content:"";position:absolute;inset:18px -10px;border-top:2px solid #dceac7;border-radius:50%}.farm-field:after{inset:37px -20px}.login-quote{position:relative;z-index:2;color:#4e704c;font-size:10px;font-weight:600}
+    .login-form-side{padding:48px clamp(26px,5vw,58px);display:flex;flex-direction:column;justify-content:center}.mobile-brand{display:none}.form-kicker{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#659268;margin-bottom:11px}.login-form-side h2{font:800 29px Manrope,sans-serif;letter-spacing:-.8px;color:#203c29;margin:0 0 9px}.login-intro{font-size:12px;color:#879287;line-height:1.7;margin-bottom:29px}.login-form{display:grid;gap:17px}.login-form label{display:grid;gap:8px;font-size:11px;font-weight:700;color:#3b4e3e}.login-form input{height:47px;border:1px solid #e1e8de;border-radius:10px;padding:0 13px;background:#fbfcfa;color:#263a2a;outline:none;transition:.2s}.login-form input:focus{border-color:#62a66b;box-shadow:0 0 0 3px #e4f3e4}.password-wrap{position:relative}.password-wrap input{width:100%;padding-right:70px}.show-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#628165;font-size:10px;font-weight:700}.login-options{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;color:#7f8b80}.remember-option{display:flex;align-items:center;gap:7px}.remember-option input{width:14px;height:14px;accent-color:#2e7d32}.forgot-link,.switch-link{color:#2e7d32;text-decoration:none;font-weight:700}.login-submit{width:100%;height:47px;border:0;border-radius:10px;background:#2e7d32;color:white;font-weight:700;font-size:12px;box-shadow:0 7px 15px #2e7d3220;transition:.2s}.login-submit:hover{background:#1b5e20;transform:translateY(-1px)}.login-divider{display:flex;align-items:center;gap:12px;color:#a0aaa0;font-size:9px;margin:22px 0}.login-divider:before,.login-divider:after{content:"";height:1px;background:#e9eee6;flex:1}.demo-box{background:#f4f8f1;border:1px solid #e5eee0;border-radius:11px;padding:13px 14px;color:#6d7e6a;font-size:10px;line-height:1.7}.demo-box strong{color:#315b34}.login-error{font-size:10px;color:#b23a32;line-height:1.5;margin:0;display:none}.login-foot{font-size:9px;color:#a0aaa0;line-height:1.6;margin-top:23px;text-align:center}.login-foot a{color:#527d53;text-decoration:none;font-weight:700}
+    @media(max-width:760px){body.login-page{padding:14px}.login-shell{grid-template-columns:1fr;max-width:460px;min-height:auto;border-radius:18px}.login-visual{display:none}.login-form-side{padding:30px 24px}.mobile-brand{display:flex;margin-bottom:35px}.login-form-side h2{font-size:27px}.login-intro{margin-bottom:23px}.login-foot{margin-top:18px}}
+  </style>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-visual" aria-label="AGRI MITRA introduction">
+      <a class="login-brand" href="login.html"><span class="brand-mark">🌱</span><span><strong>AGRI MITRA</strong><small>SMART FARMING</small></span></a>
+      <div class="login-message"><div class="login-eyebrow">GROW SMARTER, EVERY SEASON</div><h1>Your farm.<br>Your future.</h1><p>Bring crop insights, weather updates and market trends together in one simple workspace.</p></div>
+      <div class="farm-art" aria-hidden="true"><div class="farm-sun"></div><div class="farm-hill one"></div><div class="farm-hill two"></div><div class="farm-field"></div></div>
+      <div class="login-quote">🌿 &nbsp; Practical insights for more informed farming decisions.</div>
+    </section>
+    <section class="login-form-side">
+      <a class="login-brand mobile-brand" href="login.html"><span class="brand-mark">🌱</span><span><strong>AGRI MITRA</strong><small>SMART FARMING</small></span></a>
+      <div class="form-kicker">WELCOME TO AGRI MITRA</div>
+      <h2>Sign in to your account</h2>
+      <p class="login-intro">Access your farming dashboard and decision-support tools.</p>
+      <form class="login-form" id="loginForm">
+        <label for="email">Email address<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required></label>
+        <label for="password">Password<div class="password-wrap"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="4" required><button class="show-password" id="togglePassword" type="button">Show</button></div></label>
+        <div class="login-options"><label class="remember-option"><input type="checkbox" id="remember"> Remember me</label><a href="#help" class="forgot-link" id="forgotLink">Forgot password?</a></div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="login-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="login-divider">DEMO ACCESS</div>
+      <div class="demo-box"><strong>Try the frontend demo</strong><br>Enter any valid email address and a password with at least 4 characters. This is only a frontend demonstration; real authentication will require your Flask backend.</div>
+      <p class="login-foot">By continuing, you agree to use AGRI MITRA as a decision-support tool. Always verify important recommendations with a qualified agricultural expert.</p>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('loginForm');
+    const password = document.getElementById('password');
+    const error = document.getElementById('loginError');
+    document.getElementById('togglePassword').addEventListener('click', () => {
+      const show = password.type === 'password'; password.type = show ? 'text' : 'password';
+      document.getElementById('togglePassword').textContent = show ? 'Hide' : 'Show';
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault(); error.style.display = 'none';
+      if (!form.reportValidity()) return;
+      const email = document.getElementById('email').value.trim();
+      if (!email || password.value.length < 4) { error.textContent = 'Please enter a valid email and a password with at least 4 characters.'; error.style.display = 'block'; return; }
+      localStorage.setItem('agriMitraDemoSession', email);
+      if (document.getElementById('remember').checked) localStorage.setItem('agriMitraDemoEmail', email);
+      else localStorage.removeItem('agriMitraDemoEmail');
+      window.location.href = 'index.html';
+    });
+    document.getElementById('forgotLink').addEventListener('click', event => {
+      event.preventDefault(); error.textContent = 'Password reset is not enabled in this frontend demo. Connect the Flask authentication backend to add it.'; error.style.display = 'block';
+    });
+    const remembered = localStorage.getItem('agriMitraDemoEmail');
+    if (remembered) { document.getElementById('email').value = remembered; document.getElementById('remember').checked = true; }
+  </script>
+</body>
+</html>
